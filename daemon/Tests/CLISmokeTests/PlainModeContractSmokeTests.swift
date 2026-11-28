@@ -501,6 +501,7 @@ struct PlainModeContractSmokeTests {
       at: notesURL.deletingLastPathComponent(), withIntermediateDirectories: true)
     try "- jotted beforehand\n".write(to: notesURL, atomically: true, encoding: .utf8)
 
+    let backupsRoot = temp.url.appendingPathComponent("note-backups")
     let scriptPath = try Self.writeFakeLLMScript(in: temp)
     let configPath = temp.write(
       """
@@ -510,6 +511,11 @@ struct PlainModeContractSmokeTests {
       [llm]
       backend = "command"
       command = "\(scriptPath)"
+
+      # The overwrite backs the jotted note up first; keep that copy inside
+      # the fixture rather than the real ~/.local/state.
+      [summarize]
+      note_backup_dir = "\(backupsRoot.path)"
 
       [[summarize.preset]]
       name = "meeting-notes"
@@ -538,6 +544,11 @@ struct PlainModeContractSmokeTests {
     #expect(
       !FileManager.default.fileExists(
         atPath: notesURL.deletingPathExtension().appendingPathExtension("json").path))
+    // The jottings it replaced were backed up under the configured directory.
+    let backup = try String(
+      contentsOf: backupsRoot.appendingPathComponent("2026-08-05 - Kevin Weekly.handnotes.md"),
+      encoding: .utf8)
+    #expect(backup == "- jotted beforehand\n")
   }
 
   @Test(

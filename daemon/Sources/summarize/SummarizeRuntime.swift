@@ -202,7 +202,7 @@ enum SummarizeRuntime {
         notes: inputs.notes, outputRoot: outputRoot, weekNumbering: weekNumbering,
         // Opted into here rather than defaulted in `Inputs`: this is the one
         // caller with a real user's notes to lose.
-        backupDirectory: NoteBackup.defaultDirectory,
+        backupDirectory: noteBackupDirectory(root),
         sessions: SessionStore.readAll(dataRoot: dataRoot)),
       dependencies: dependencies
     )
@@ -219,6 +219,13 @@ enum SummarizeRuntime {
       resultChannel.emitResult(line)
     }
     return diagnostics.outcome(exitCode: code)
+  }
+
+  /// `[summarize] note_backup_dir`, with an empty value falling back to the
+  /// default: the setting moves backups, it never turns them off.
+  static func noteBackupDirectory(_ root: ConfigValue) -> String {
+    let configured = stringValue(root, ["summarize", "note_backup_dir"])
+    return configured.isEmpty ? NoteBackup.defaultDirectory : configured
   }
 
   /// Resolves what `--session <id>` summarizes: the session's **cleaned**
