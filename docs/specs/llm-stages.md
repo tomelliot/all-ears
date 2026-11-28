@@ -87,7 +87,7 @@ A candidate with no positive signal is not returned, and a tie between the top t
 
 ### Overwrite safety
 
-Any destination that already exists is copied to `~/.local/state/ears-note-backups/<stem>.handnotes.md` before it is written. The fold-in pattern reads hand-typed jottings and replaces them with a summary; when that goes wrong — a prompt needing another pass, a transcript whose speakers were mislabelled — the input is gone, and hand-typed notes exist nowhere else. An existing backup is never replaced, only numbered past, so the *original* jottings survive however many times a preset is re-run while a prompt is iterated on. A backup that fails stops the write: losing a summary is recoverable, losing the note is not.
+Any destination that already exists is copied to `<note_backup_dir>/<stem>.handnotes.md` before it is written (`[summarize] note_backup_dir`, default `~/.local/state/ears-note-backups`; an empty value means the default, so backups cannot be switched off). The fold-in pattern reads hand-typed jottings and replaces them with a summary; when that goes wrong — a prompt needing another pass, a transcript whose speakers were mislabelled — the input is gone, and hand-typed notes exist nowhere else. An existing backup is never replaced, only numbered past, so the *original* jottings survive however many times a preset is re-run while a prompt is iterated on. A backup that fails stops the write: losing a summary is recoverable, losing the note is not.
 
 ### Warnings reach the note
 

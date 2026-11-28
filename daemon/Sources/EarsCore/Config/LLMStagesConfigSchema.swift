@@ -58,7 +58,8 @@ public enum LLMStagesConfigSchema {
       "output": .string(defaultCleanupOutput),
     ]),
     "summarize": .table([
-      "preset": .array([])
+      "preset": .array([]),
+      "note_backup_dir": .string(NoteBackup.defaultDirectory),
     ]),
     "vocab": .table([
       // Relative to data_root; empty => no global vocabulary list.
@@ -147,7 +148,12 @@ public enum LLMStagesConfigSchema {
               type: .array, elementSchema: presetElementSchema,
               description:
                 "Named summary presets: a name, a prompt_file, and optional when/notes/out/frontmatter."
-            )
+            ),
+            "note_backup_dir": ConfigSchema.Field(
+              type: .string,
+              description:
+                "Where a note is copied before a preset writes over it; keep it outside the vault."
+            ),
           ]
         ),
         description: "Summary stage settings."),

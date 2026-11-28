@@ -34,7 +34,8 @@ struct LLMStagesConfigSchemaTests {
         "output": .string("{output_root}/{year}/{month}/{day}/{date} - {title}.md"),
       ]),
       "summarize": .table([
-        "preset": .array([])
+        "preset": .array([]),
+        "note_backup_dir": .string("~/.local/state/ears-note-backups"),
       ]),
       "vocab": .table([
         "global": .string("")

@@ -176,6 +176,12 @@ use_vocab   = true
 # Where the cleaned transcript is published (a path template, see below).
 output = "{output_root}/{year}/{month}/{day}/{date} - {title}.md"
 
+[summarize]
+# Before a preset writes over a file that already exists (`out = "{notes}"`
+# folding a call into a jotted note), that file is copied here first. Keep it
+# outside the vault. An empty value means this default; backups cannot be off.
+note_backup_dir = "~/.local/state/ears-note-backups"
+
 [[summarize.preset]]
 name = "brief"
 prompt_file = "prompts/brief.md"
